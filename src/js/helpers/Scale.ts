@@ -1,5 +1,5 @@
 export default class Scale {
-  constructor(root: string, scaleType: string, isSharp:boolean = true) {
+  constructor(root: string, scaleType: string, isSharp: boolean = true) {
     this.root = root;
     this.scaleType = scaleType;
     this.isSharp = isSharp;
@@ -12,9 +12,9 @@ export default class Scale {
   private _scalePattern: number[];
 
   _notes = {
-    sharp: ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'],
-    flat: ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B']
-  }
+    sharp: ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+    flat: ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"],
+  };
 
   _scalePatterns: { [index: string]: number[] } = {
     major: [0, 2, 4, 5, 7, 9, 11],
@@ -41,7 +41,7 @@ export default class Scale {
 
   setIsSharp(isSharp: boolean): void {
     if (this.root.length > 1) {
-      const index = this.getNotes().findIndex(note => this.root === note);
+      const index = this.getNotes().findIndex((note) => this.root === note);
       this.isSharp = isSharp;
       this.setRoot(this.getNotes()[index]);
       return;
@@ -56,7 +56,9 @@ export default class Scale {
   getScale() {
     const notes = this.getNotes();
     const startPoint = notes.indexOf(this.root);
-    const sortedArr = notes.slice(startPoint).concat(notes.slice(0, startPoint));
-    return this._scalePattern.map(item => sortedArr[item]);
+    const sortedArr = notes
+      .slice(startPoint)
+      .concat(notes.slice(0, startPoint));
+    return this._scalePattern.map((item) => sortedArr[item]);
   }
 }

@@ -1,4 +1,4 @@
-const binarySearch = (array:any[], target:any) => {
+const binarySearch = (array: any[], target: any) => {
   let start = 0;
   let end = array.length - 1;
 
@@ -16,6 +16,6 @@ const binarySearch = (array:any[], target:any) => {
     }
   }
   return -1;
-}
+};
 
 export default binarySearch;
