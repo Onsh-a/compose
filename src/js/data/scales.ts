@@ -1,11 +1,31 @@
 const scales: scale[] = [
   {
     value: 'major',
-    name: 'Major',
+    name: 'Major (Ionian)',
   },
   {
     value: 'natural_minor',
-    name: 'Natural Minor',
+    name: 'Natural Minor (Aeolian)',
+  },
+  {
+    value: 'dorian',
+    name: 'Dorian',
+  },
+  {
+    value: 'phrygian',
+    name: 'Phrygian',
+  },
+  {
+    value: 'lydian',
+    name: 'Lydian',
+  },
+  {
+    value: 'mixolydian',
+    name: 'Mixolydian',
+  },
+  {
+    value: 'locrian',
+    name: 'Locrian',
   },
   {
     value: 'harmonic_minor',
