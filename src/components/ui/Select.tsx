@@ -1,11 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-
-export type SelectOption = { value: string; name: string };
-type SelectProps = {
-  options: SelectOption[] | string[];
-  value?: SelectOption | string;
-  onChange: (value: SelectOption | string) => void;
-};
+import type { SelectOption, SelectProps } from "types/Select";
 
 const getLabel = (option: SelectOption | string) =>
   typeof option === "string" ? option : option.name;

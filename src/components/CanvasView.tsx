@@ -1,12 +1,7 @@
 import { useEffect, useRef } from "react";
 import Guitar from "js/helpers/Guitar";
 import Keyboard from "js/helpers/Keyboard";
-
-type CanvasViewProps = {
-  notes: string[];
-  instrument: string;
-  className?: string;
-};
+import type { CanvasViewProps } from "types/Components";
 
 export default function CanvasView({
   notes,

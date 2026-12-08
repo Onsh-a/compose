@@ -1,4 +1,6 @@
-const scales: scale[] = [
+import type { ScaleOption } from "types/Scale";
+
+const scales: ScaleOption[] = [
   {
     value: "major",
     name: "Major (Ionian)",
@@ -45,8 +47,4 @@ const scales: scale[] = [
   },
 ];
 
-type scale = {
-  value: string;
-  name: string;
-};
 export default scales;

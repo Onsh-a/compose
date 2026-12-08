@@ -1,4 +1,6 @@
-const instruments: instrument[] = [
+import type { InstrumentOption } from "types/Instrument";
+
+const instruments: InstrumentOption[] = [
   {
     value: "guitar",
     name: "Guitar",
@@ -9,8 +11,4 @@ const instruments: instrument[] = [
   },
 ];
 
-type instrument = {
-  value: string;
-  name: string;
-};
 export default instruments;

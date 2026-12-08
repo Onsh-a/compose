@@ -3,7 +3,8 @@ import Scale from "js/helpers/Scale";
 import scales from "js/data/scales";
 import instruments from "js/data/instruments";
 import RootNotes from "components/RootNotes";
-import Select, { type SelectOption } from "components/ui/Select";
+import Select from "components/ui/Select";
+import type { SelectOption } from "types/Select";
 import ScaleTable from "components/ScaleTable";
 import CanvasView from "components/CanvasView";
 

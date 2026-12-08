@@ -1,8 +1,4 @@
-type RootNotesProps = {
-  notes: string[];
-  root: string;
-  onChange: (note: string) => void;
-};
+import type { RootNotesProps } from "types/Components";
 
 export default function RootNotes({ notes, root, onChange }: RootNotesProps) {
   return (
