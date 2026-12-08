@@ -1,3 +1,7 @@
+export type ScaleNotesProps = {
+  notes: string[];
+};
+
 export type RootNotesProps = {
   notes: string[];
   root: string;

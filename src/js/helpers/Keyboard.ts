@@ -77,14 +77,14 @@ export default class Keyboard {
       if (!this.ctx) throw new Error("No canvas available");
       const active = activeNotesPrepared[index].isActive;
       this.ctx.lineWidth = 1;
-      this.ctx.strokeStyle = "black";
+      this.ctx.strokeStyle = "#191b22";
       if (key) {
-        this.ctx.fillStyle = "white";
+        this.ctx.fillStyle = "#e5e7ef";
         this.ctx.globalCompositeOperation = "destination-over";
         this.ctx.fillRect(x_coord, y_coord, 30, 160);
         this.ctx.strokeRect(x_coord, y_coord, 30, 160);
       } else {
-        this.ctx.fillStyle = "black";
+        this.ctx.fillStyle = "#303440";
         this.ctx.globalCompositeOperation = "source-over";
         this.ctx.fillRect(x_coord, y_coord, 22, 120);
         this.ctx.strokeRect(x_coord, y_coord, 22, 120);
@@ -96,8 +96,8 @@ export default class Keyboard {
         const height = key ? 20 : 14;
         this.ctx.globalCompositeOperation = "source-over";
         this.ctx.fillStyle = activeNotesPrepared[index].isRoot
-          ? "gold"
-          : "#26CC26";
+          ? "#baacff"
+          : "#b5e5ce";
         this.ctx.fillRect(pointCoordX, pointCoordY, key ? 16 : 12, height);
 
         this.ctx.beginPath();
