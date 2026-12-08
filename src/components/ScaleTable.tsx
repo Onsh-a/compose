@@ -1,25 +1,27 @@
+import type { ScaleNotesProps } from "types/Components";
+
 const romanNumerals = ["I", "II", "III", "IV", "V", "VI", "VII"];
 
-export default function ScaleTable({ notes }: { notes: string[] }) {
+export default function ScaleTable({ notes }: ScaleNotesProps) {
   return (
     <div className="scale">
-      <h2 className="scale__title">Current scale:</h2>
-      <table className="scale__table">
-        <tbody>
-          <tr>
-            <td>Step:</td>
-            {notes.map((_, index) => (
-              <td key={index}>{romanNumerals[index]}</td>
-            ))}
-          </tr>
-          <tr>
-            <td>Note:</td>
-            {notes.map((note) => (
-              <td key={note}>{note}</td>
-            ))}
-          </tr>
-        </tbody>
-      </table>
+      <div className="scale__heading">
+        <h2 className="scale__title">Scale notes</h2>
+        <span className="scale__count">{notes.length} notes</span>
+      </div>
+      <ol className="scale__notes" aria-label="Notes in scale order">
+        {notes.map((note, index) => (
+          <li
+            key={index}
+            className={index === 0 ? "scale__note scale__note--root" : "scale__note"}
+          >
+            <span className="scale__pitch">{note}</span>
+            <span className="scale__degree">
+              {index === 0 ? "Root" : romanNumerals[index]}
+            </span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

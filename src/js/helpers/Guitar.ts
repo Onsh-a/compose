@@ -268,14 +268,14 @@ export default class Guitar {
     const y_coord_string = 3.3;
     const x_fret = x_coord;
     const y_fret = y_coord;
-    this.ctx.strokeStyle = "black";
-    this.ctx.fillStyle = "#a36f40";
+    this.ctx.strokeStyle = "#454957";
+    this.ctx.fillStyle = "#242831";
     this.ctx.strokeRect(x_coord, y_coord, fretboardWidth, fretboardHeight);
     this.ctx.fillRect(x_coord, y_coord, fretboardWidth, fretboardHeight);
 
     for (let i = 2; i <= 36; i += 6) {
       // generate strings
-      this.ctx.strokeStyle = "lightgrey";
+      this.ctx.strokeStyle = "#676e7f";
       this.ctx.moveTo(x_coord, y_coord_string + i);
       this.ctx.lineTo(x_coord + 120, y_coord_string + i);
       this.ctx.stroke();
@@ -291,7 +291,7 @@ export default class Guitar {
     // sets fret numbers
     const step = 8.5;
     this.ctx.font = "4px Nunito, sans-serif";
-    this.ctx.fillStyle = "white";
+    this.ctx.fillStyle = "#979ba9";
     this.ctx.fillText("5", x_coord + step * 4 + 1, 43);
     this.ctx.fillText("7", x_coord + step * 6, 43);
     this.ctx.fillText("9", x_coord + step * 8 - 1, 43);
@@ -311,6 +311,9 @@ export default class Guitar {
 
   renderGuitarNotes() {
     if (!this.ctx) throw new Error("No canvas available");
+    this.ctx.save();
+    this.ctx.textAlign = "center";
+    this.ctx.textBaseline = "middle";
     let y_coord = -0.5;
     for (let i = 0; i < 6; i++) {
       let x_coord = -4;
@@ -321,21 +324,27 @@ export default class Guitar {
           x_coord += 8; // if note is absent
         } else {
           this.ctx.beginPath();
-          this.ctx.arc(x_coord + 8, y_coord, 2, 0, 2 * Math.PI);
+          this.ctx.arc(x_coord + 8, y_coord, 2.2, 0, 2 * Math.PI);
           this.ctx.fillStyle =
-            this._getStrings()[i][j] !== this.root ? "#26CC26" : "gold";
+            this._getStrings()[i][j] !== this.root ? "#b5e5ce" : "#baacff";
           this.ctx.fill();
           this.ctx.beginPath();
-          this.ctx.font = "3px Nunito, sans-serif";
-          this.ctx.fillStyle = "black";
+          const note = this._getStrings()[i][j];
+          this.ctx.font =
+            note.length > 1
+              ? "700 2.5px Nunito, sans-serif"
+              : "700 3px Nunito, sans-serif";
+          this.ctx.fillStyle = "#161923";
           this.ctx.fillText(
-            this._getStrings()[i][j],
-            x_coord + 8 - 1,
-            y_coord + 1,
+            note,
+            x_coord + 8,
+            y_coord,
+            3.6,
           );
           x_coord += 8;
         }
       }
     }
+    this.ctx.restore();
   }
 }
